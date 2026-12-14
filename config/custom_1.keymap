@@ -2,26 +2,28 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
-    combos {
-        compatible = "zmk,combos";
+    #ifdef ZMK_BEHAVIORS_KEEP_ALL
+        combos {
+            compatible = "zmk,combos";
 
-        combo_studio_unlock {
-            timeout-ms = <100>;
-            key-positions = <12 2 23>;
-            bindings = <&studio_unlock>;
+            combo_studio_unlock {
+                timeout-ms = <100>;
+                key-positions = <12 2 23>;
+                bindings = <&studio_unlock>;
+            };
         };
-    };
+    #endif
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
             display-name = "QWERTY";
             bindings = <
-                &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp J
-                &kp A &kp S &kp D &kp F &kp G &kp H &kp I &kp J &kp K &kp L
-                &kp Z &kp X &kp C &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &kp N1 &kp N2 &kp N3 &kp N6 &kp N7 &kp N8
-                &kp none &kp N4 &kp N5 &kp N9 &kp N0 &kp none
+                &kp Q &kp W &kp E &kp R &kp T    &kp Y &kp U &kp I &kp O &kp P
+                &kp A &kp S &kp D &kp F &kp G    &kp H &kp J &kp K &kp L &kp SEMI
+                &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH
+                &kp N1 &kp N2 &kp N3     &kp N6 &kp N7 &kp N8
+                &none &kp N4 &kp N5  &kp N9 &kp N0 &none
             >;
         };
     };
