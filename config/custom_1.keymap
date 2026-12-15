@@ -1,7 +1,25 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
+#define BASE 0
+#define SYM  1
+#define NUM  2
+#define NAV  3
+
 / {
+    behaviors {
+        ht: symbol_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+
+            tapping-term-ms = <180>;
+            quick-tap-ms = <200>;
+            flavor = "tap-preferred";
+
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     #ifdef ZMK_BEHAVIORS_KEEP_ALL
         combos {
             compatible = "zmk,combos";
@@ -9,6 +27,7 @@
             combo_studio_unlock {
                 timeout-ms = <100>;
                 key-positions = <12 2 23>;
+                layers = <NAV>;
                 bindings = <&studio_unlock>;
             };
         };
@@ -16,14 +35,53 @@
     keymap {
         compatible = "zmk,keymap";
 
+        // Layer 0 - QWERTY
         default_layer {
             display-name = "QWERTY";
             bindings = <
-                &kp Q &kp W &kp E &kp R &kp T    &kp Y &kp U &kp I &kp O &kp P
-                &kp A &kp S &kp D &kp F &kp G    &kp H &kp J &kp K &kp L &kp SEMI
-                &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &kp N1 &kp N2 &kp N3     &kp N6 &kp N7 &kp N8
-                &none &kp N4 &kp N5  &kp N9 &kp N0 &none
+                &kp Q &kp W &kp E &kp R &kp T       &ht LBKT Y &ht RBKT U &ht LBRC I &ht RBRC O &ht BSLH P
+                &kp A &kp S &kp D &kp F &kp G       &ht MINUS H &ht EQUAL J &ht LPAR K &ht RPAR L &ht COLON SEMI
+                &kp Z &kp X &kp C &kp V &kp B       &ht UNDER N &ht PIPE M &ht LT COMMA &ht GT DOT &ht QMARK FSLH
+
+                &kp LSHIFT &kp LALT &kp SPACE      &kp BSPC &kp ENTER &mo SYM
+                &none &kp LCTRL &kp LGUI      &mo NUM &mo NAV &none
+            >;
+        };
+
+        // Layer 1 - Coding
+        symbols_layer {
+            display-name = "Symbols";
+            bindings = <
+                &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT         &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR
+                &kp GRAVE &kp TILDE &kp LBKT &kp RBKT &kp LBRC      &kp RBRC  &kp LT    &kp GT    &kp EQUAL &kp PLUS
+                &kp MINUS &kp UNDER &kp BSLH &kp PIPE &kp SQT       &kp DQT   &kp COLON &kp SEMI  &kp QMARK &kp FSLH
+
+                &trans &trans &trans    &trans &trans &trans
+                &none  &trans &trans    &trans &trans &none
+            >;
+        };
+        // Layer 2 - Numbers
+        numbers_layer {
+            display-name = "Numbers and F Keys";
+            bindings = <
+                &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                  &kp F1 &kp F2 &kp F3 &kp F4 &kp &none
+                &kp N6 &kp N7 &kp N8 &kp N9 &kp N0                  &kp F5 &kp F6 &kp F7 &kp F8 &kp &none
+                &kp MINUS &kp PLUS &kp FSLH &kp STAR &kp EQUAL      &kp F9 &kp F10 &kp F11 &kp F12 &none
+
+                &trans &trans &trans    &trans &trans &trans
+                &none  &trans &trans    &trans &trans &none
+            >;
+        };
+
+        navigation_layer {
+            display-name = "Navigation";
+            bindings = <
+                &kp ESC &kp TAB &kp CAPS &kp PSCRN &kp K_APP                &kp HOME &kp PG_UP &kp INS &kp PG_DN &kp END
+                &kp LC(A) &kp LC(S) &kp LC(F) &kp LC(Z) &kp LC(Y)           &kp LEFT &kp DOWN  &kp UP &kp RIGHT &kp DEL
+                &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(LEFT) &kp LC(RIGHT)    &kp HOME &kp PG_DN &kp PG_UP &kp END &kp DEL
+
+                &trans &trans &trans    &trans &trans &trans
+                &none  &trans &trans    &trans &trans &none
             >;
         };
     };
